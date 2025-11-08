@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0b172a, #12294d);
+            color: #e8f1ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 40px;
+            width: 420px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #00b7ff;
+            margin-bottom: 15px;
+        }
+
+        .username {
+            color: #89e0ff;
+            font-weight: 600;
+        }
+
+        .stats {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .stat:hover {
+            background: rgba(0, 183, 255, 0.15);
+        }
+
+        .stat-label {
+            color: #a5b9d6;
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 14px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b7ff, #22ddff);
+            width: {{ (correct / total) * 100 }}%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+        }
+
+        .btn {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            background: #00b7ff;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #00a3e1;
+            box-shadow: 0 0 15px rgba(0, 183, 255, 0.5);
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #8ca0c3;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-card">
+        <h1>Quiz Result</h1>
+        <p>Hello, <span class="username">{{ username }}</span> 👋</p>
+        <p>Here’s how you performed in your quiz:</p>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Total Questions:</span>
+                <span class="stat-value">{{ total }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Correct Answers:</span>
+                <span class="stat-value">{{ correct }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Wrong Answers:</span>
+                <span class="stat-value">{{ wrong }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Not Attempted:</span>
+                <span class="stat-value">{{ not_attempted }}</span>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('subjects_page') }}" class="btn">Try Another Quiz</a>
+            <a href="{{ url_for('logout') }}" class="btn" style="background:#1f3a5f;">Logout</a>
+        </div>
+
+        <footer>Powered by Interactive Quiz System</footer>
+    </div>
+</body>
+</html>

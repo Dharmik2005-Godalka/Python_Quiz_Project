@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Subjects Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #121212);
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            margin-top: 40px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #00e0ff;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 224, 255, 0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+            color: #00e0ff;
+        }
+
+        .chapters {
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .chapter-item {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-item button {
+            background: #00e0ff;
+            border: none;
+            color: black;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chapter-item button:hover {
+            background: #00b4cc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logout {
+            margin-top: 30px;
+            background: #ff4757;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #e84118;
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h2>Welcome, {{ username }} 👋</h2>
+    <p>Select a Subject to Begin Your Quiz</p>
+
+    <div class="dashboard">
+        {% for subject, chapters in subjects.items() %}
+        <div class="card" onclick="toggleChapters('{{ loop.index }}')">
+            <h3>{{ subject }}</h3>
+            <div class="chapters" id="chapters{{ loop.index }}">
+                {% for chapter in chapters %}
+                <div class="chapter-item">
+                    <span>{{ chapter }}</span>
+                    <form action="{{ url_for('start_quiz', subject=subject, chapter=chapter) }}">
+                        <button type="submit">Start Quiz</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <form action="{{ url_for('logout') }}" method="get">
+        <button class="logout">Logout</button>
+    </form>
+
+    <footer>© {{ username }} | Interactive Quiz Project</footer>
+
+    <script>
+        function toggleChapters(index) {
+            const element = document.getElementById('chapters' + index);
+            const all = document.querySelectorAll('.chapters');
+            all.forEach(chap => {
+                if (chap !== element) chap.style.display = 'none';
+            });
+            element.style.display = element.style.display === 'block' ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>

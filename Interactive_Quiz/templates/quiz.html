@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f6f7fb; text-align: center; padding: 50px; }
+        .quiz-box { background: white; width: 500px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h3 { margin-bottom: 20px; }
+        .option { display: block; margin: 10px 0; padding: 10px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
+        .option:hover { background-color: #e0e0e0; }
+        button { background-color: #28a745; color: white; border: none; padding: 10px 20px; margin-top: 20px; border-radius: 8px; cursor: pointer; }
+        button:hover { background-color: #1e7e34; }
+    </style>
+</head>
+<body>
+    <div class="quiz-box">
+        <h3>Question {{ current }} / {{ total }}</h3>
+        <p>{{ question.question }}</p>
+        <form method="POST">
+            {% for option in question.options %}
+                <label class="option">
+                    <input type="radio" name="answer" value="{{ option }}"> {{ option }}
+                </label>
+            {% endfor %}
+            <br>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>
